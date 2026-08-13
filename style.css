@@ -1,0 +1,178 @@
+/* 
+  Pakistan Independence Day Auth Portal
+  Custom Stylesheet for 3D Transforms, Hardware Acceleration, and Animations
+*/
+
+/* Custom Scrollbar for Premium Feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #00180a;
+}
+::-webkit-scrollbar-thumb {
+  background: #005c2d;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00c850;
+}
+
+/* 3D Card Setup */
+.auth-card-wrapper {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  height: 520px;
+}
+
+.auth-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  /* Smoother easing curve for transition */
+  transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Rotate the Inner Container when Flipped */
+.auth-card-inner.flipped {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* Front & Back Faces Setup */
+.auth-card-front,
+.auth-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  /* Force GPU rendering to prevent blinking/glitches */
+  transform: translateZ(0) scale(1);
+  will-change: transform;
+}
+
+/* Back Face is rotated 180 degrees initially */
+.auth-card-back {
+  transform: rotateY(180deg) translateZ(0) scale(1);
+  -webkit-transform: rotateY(180deg) translateZ(0) scale(1);
+}
+
+/* Double-click lock to block interactions during flips */
+.animating {
+  pointer-events: none;
+}
+
+/* Custom Background Blob Animations */
+@keyframes blob-pulse {
+  0%, 100% {
+    transform: scale(1) translate(0px, 0px);
+  }
+  50% {
+    transform: scale(1.1) translate(25px, -20px);
+  }
+}
+
+@keyframes blob-pulse-delayed {
+  0%, 100% {
+    transform: scale(1) translate(0px, 0px);
+  }
+  50% {
+    transform: scale(1.08) translate(-25px, 20px);
+  }
+}
+
+.animate-blob-pulse {
+  animation: blob-pulse 15s ease-in-out infinite;
+}
+
+.animate-blob-pulse-delayed {
+  animation: blob-pulse-delayed 18s ease-in-out infinite;
+}
+
+/* Crescent/Star glowing branding hover style */
+.pakistan-logo-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+  transition: filter 0.3s ease;
+}
+.pakistan-logo-glow:hover {
+  filter: drop-shadow(0 0 15px rgba(52, 211, 153, 0.8));
+}
+
+/* Soft floating animation for interactive Pakistan map container */
+.pakistan-map-interactive {
+  transform: scale(1);
+  animation: mapSoftFloat 20s ease-in-out infinite;
+}
+
+@keyframes mapSoftFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.03) rotate(0.5deg);
+  }
+}
+
+/* Real-time Validation States styling */
+.input-invalid {
+  border-color: #ef4444 !important;
+  background-color: #fef2f2 !important;
+}
+
+.input-valid {
+  border-color: #10b981 !important;
+  background-color: #f0fdf4 !important;
+}
+
+/* Smooth Form input floating label transition additions */
+input:focus ~ label,
+input:not(:placeholder-shown) ~ label {
+  transform: translateY(-0.25rem) scale(0.85);
+  font-weight: 600;
+}
+
+/* Password strength utility line indicators */
+.strength-bar {
+  height: 4px;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Accessibility: Keyboard outline indicators */
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #D4AF37 !important;
+  outline-offset: 2px;
+}
+
+/* Prefers Reduced Motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .auth-card-inner {
+    transition: transform 0.1s linear !important;
+  }
+  
+  .animate-blob-pulse,
+  .animate-blob-pulse-delayed,
+  .pakistan-map-interactive {
+    animation: none !important;
+  }
+
+  .map-network {
+    animation: none !important;
+  }
+
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}

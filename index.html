@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pakistan Independence Day - Authentication Portal</title>
+  
+  <!-- Meta Tags for SEO -->
+  <meta name="description" content="A premium, interactive authentication portal themed around Pakistan Independence Day, featuring 3D flip card animations, dynamic floating particles, and historical quotes.">
+  <meta name="theme-color" content="#01411C">
+
+  <!-- Google Fonts for Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pakistan: {
+              DEFAULT: '#01411C',
+              dark: '#002b13',
+              darker: '#00180a',
+              light: '#005c2d',
+              emerald: '#10b981',
+              glow: '#34d399',
+            },
+            gold: {
+              metallic: '#D4AF37',
+              accent: '#f59e0b',
+              glow: '#fbbf24',
+            },
+            cream: {
+              DEFAULT: '#FDFBF7',
+              dark: '#F3EFE0',
+            }
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for 3D flip and fine-tuned animations -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pakistan-darker font-sans text-cream min-h-screen flex items-center justify-center relative overflow-x-hidden p-4 md:p-8">
+
+  <!-- Animated Green Blobs in Background -->
+  <div class="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] max-w-[600px] bg-pakistan-light/20 rounded-full filter blur-[100px] pointer-events-none animate-blob-pulse"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] bg-pakistan/15 rounded-full filter blur-[120px] pointer-events-none animate-blob-pulse-delayed"></div>
+
+  <!-- Interactive Canvas for Particle System -->
+  <canvas id="particles-canvas" class="absolute inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-5xl z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-pakistan-dark/30 backdrop-blur-md rounded-2xl border border-pakistan-light/20 shadow-2xl p-6 md:p-8 lg:p-12 relative">
+    
+    <!-- Decorative Floating Map of Pakistan (Layered Behind Card in Grid) -->
+    <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none z-[-1] overflow-hidden">
+      <object type="image/svg+xml" data="assets/pakistan-map.svg" class="w-[85%] h-[85%] object-contain select-none pakistan-map-interactive" id="pakistan-map-object"></object>
+    </div>
+
+    <!-- LEFT COLUMN: Independence Day Content Panel (Always Stable) -->
+    <section class="lg:col-span-5 flex flex-col justify-between h-full min-h-[280px] lg:min-h-[460px] text-center lg:text-left pr-0 lg:pr-6 border-b lg:border-b-0 lg:border-r border-pakistan-light/20 pb-8 lg:pb-0" aria-label="Patriotic Content Panel">
+      
+      <!-- Top Brand/Header -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-center lg:justify-start space-x-2">
+          <!-- Star and Crescent Logo Banner -->
+          <svg class="w-8 h-8 text-cream" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M50,15 A35,35 0 1,0 65,85 A28,28 0 1,1 50,15 Z" fill="white" />
+            <polygon points="63,30 65,37 72,37 67,42 69,49 63,45 57,49 59,42 54,37 61,37" fill="#D4AF37" />
+          </svg>
+          <span class="font-serif font-bold text-xl tracking-wider text-white">14 AUGUST</span>
+        </div>
+        <h1 class="font-serif text-3xl md:text-4xl font-bold tracking-tight text-white mt-4">
+          PAKISTAN <span class="text-gold-metallic block lg:inline">INDEPENDENCE</span>
+        </h1>
+        <p class="text-sm tracking-widest text-gold-metallic font-semibold uppercase">National Authentication Portal</p>
+      </div>
+
+      <!-- Centered Dynamic Quote Container -->
+      <div id="quote-container" class="my-8 transition-all duration-500 ease-in-out opacity-100 transform translate-y-0" aria-live="polite">
+        <blockquote class="text-lg md:text-xl font-light italic text-cream/90 leading-relaxed" id="current-quote">
+          "My message to you all is of hope, courage and confidence. Let us go forward to build a strong and united nation."
+        </blockquote>
+        <cite class="block mt-3 text-sm font-semibold tracking-wider text-gold-metallic uppercase not-italic" id="current-attribution">
+          — Muhammad Ali Jinnah
+        </cite>
+      </div>
+
+      <!-- Bottom Patriotic Emblem -->
+      <div class="text-xs text-cream/50 mt-auto flex items-center justify-center lg:justify-start space-x-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-pakistan-glow animate-ping"></span>
+        <span>Celebrating freedom and honor since 1947</span>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Authentication Flip Component -->
+    <section class="lg:col-span-7 flex justify-center items-center py-4 w-full" aria-label="Sign In or Sign Up Form">
+      
+      <!-- 3D Card Perspective Wrapper -->
+      <div class="auth-card-wrapper w-full max-w-md relative select-none">
+        
+        <!-- The Card Inner Container that actually Rotates -->
+        <div id="auth-card-inner" class="auth-card-inner relative w-full min-h-[520px] transition-transform duration-700 ease-out">
+          
+          <!-- FRONT SIDE: Login Form Card -->
+          <div class="auth-card-front absolute inset-0 w-full h-full bg-white/95 rounded-2xl shadow-2xl flex flex-col justify-between p-8 border border-white/20 text-pakistan-dark" id="login-card-panel">
+            
+            <header class="text-center">
+              <h2 class="font-serif text-2xl font-bold tracking-wide text-pakistan mb-1">Welcome Back</h2>
+              <p class="text-xs text-gray-500">Sign in to your national portal account</p>
+            </header>
+
+            <form id="login-form" class="space-y-5 my-6" novalidate>
+              <!-- Email Input Group -->
+              <div class="relative">
+                <input type="email" id="login-email" required placeholder=" " 
+                  class="peer w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg outline-none text-sm transition-all focus:border-pakistan-light focus:bg-white focus:ring-2 focus:ring-pakistan/20"
+                  aria-required="true" aria-describedby="login-email-error">
+                <label for="login-email" 
+                  class="absolute left-4 top-3 text-sm text-gray-400 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-pakistan-light peer-focus:bg-white peer-focus:px-1.5 -top-2.5 text-xs bg-white px-1.5 font-medium">
+                  Email Address
+                </label>
+                <span id="login-email-error" class="text-xs text-red-600 hidden mt-1" role="alert">Please enter a valid email address.</span>
+              </div>
+
+              <!-- Password Input Group -->
+              <div class="relative">
+                <input type="password" id="login-password" required placeholder=" " 
+                  class="peer w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg outline-none text-sm transition-all focus:border-pakistan-light focus:bg-white focus:ring-2 focus:ring-pakistan/20"
+                  aria-required="true" aria-describedby="login-password-error">
+                <label for="login-password" 
+                  class="absolute left-4 top-3 text-sm text-gray-400 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-pakistan-light peer-focus:bg-white peer-focus:px-1.5 -top-2.5 text-xs bg-white px-1.5 font-medium">
+                  Password
+                </label>
+                <!-- Toggle Password Visibility -->
+                <button type="button" class="absolute right-3 top-3.5 text-gray-400 hover:text-pakistan-light transition-colors text-xs font-semibold focus:outline-none focus:text-pakistan-light" id="toggle-login-pass">SHOW</button>
+                <span id="login-password-error" class="text-xs text-red-600 hidden mt-1" role="alert">Password is required.</span>
+              </div>
+
+              <!-- Remember Me & Forgot Password Links -->
+              <div class="flex items-center justify-between text-xs font-medium">
+                <label class="flex items-center space-x-2 cursor-pointer select-none">
+                  <input type="checkbox" id="remember-me" class="w-4 h-4 rounded text-pakistan-light border-gray-300 focus:ring-pakistan-light cursor-pointer">
+                  <span class="text-gray-600 hover:text-pakistan transition-colors">Remember me</span>
+                </label>
+                <a href="#" class="text-pakistan-light hover:text-pakistan hover:underline transition-colors outline-none focus:underline" id="forgot-password-link">Forgot Password?</a>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" 
+                class="w-full bg-gradient-to-r from-pakistan to-pakistan-light hover:from-pakistan-light hover:to-pakistan text-white font-medium py-3 rounded-lg transition-all shadow-md hover:shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-pakistan focus:ring-offset-2 flex items-center justify-center space-x-2">
+                <span>Sign In</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </form>
+
+            <footer class="text-center text-xs font-medium border-t border-gray-100 pt-5">
+              <span class="text-gray-500">Don't have an account?</span>
+              <button type="button" class="text-pakistan-light hover:text-pakistan hover:underline font-bold transition-colors ml-1 focus:outline-none focus:underline" id="switch-to-signup">
+                Sign Up
+              </button>
+            </footer>
+          </div>
+
+          <!-- BACK SIDE: Sign Up Form Card -->
+          <div class="auth-card-back absolute inset-0 w-full h-full bg-white/95 rounded-2xl shadow-2xl flex flex-col justify-between p-8 border border-white/20 text-pakistan-dark" id="signup-card-panel">
+            
+            <header class="text-center">
+              <h2 class="font-serif text-2xl font-bold tracking-wide text-pakistan mb-1">Create Account</h2>
+              <p class="text-xs text-gray-500">Join the national web auth portal</p>
+            </header>
+
+            <form id="signup-form" class="space-y-4 my-4" novalidate>
+              <!-- Full Name Input Group -->
+              <div class="relative">
+                <input type="text" id="signup-name" required placeholder=" " 
+                  class="peer w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none text-sm transition-all focus:border-pakistan-light focus:bg-white focus:ring-2 focus:ring-pakistan/20"
+                  aria-required="true" aria-describedby="signup-name-error">
+                <label for="signup-name" 
+                  class="absolute left-4 top-2.5 text-sm text-gray-400 pointer-events-none transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-pakistan-light peer-focus:bg-white peer-focus:px-1.5 -top-2.5 text-xs bg-white px-1.5 font-medium">
+                  Full Name
+                </label>
+                <span id="signup-name-error" class="text-xs text-red-600 hidden mt-0.5" role="alert">Full name is required.</span>
+              </div>
+
+              <!-- Email Input Group -->
+              <div class="relative">
+                <input type="email" id="signup-email" required placeholder=" " 
+                  class="peer w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none text-sm transition-all focus:border-pakistan-light focus:bg-white focus:ring-2 focus:ring-pakistan/20"
+                  aria-required="true" aria-describedby="signup-email-error">
+                <label for="signup-email" 
+                  class="absolute left-4 top-2.5 text-sm text-gray-400 pointer-events-none transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-pakistan-light peer-focus:bg-white peer-focus:px-1.5 -top-2.5 text-xs bg-white px-1.5 font-medium">
+                  Email Address
+                </label>
+                <span id="signup-email-error" class="text-xs text-red-600 hidden mt-0.5" role="alert">Please enter a valid email.</span>
+              </div>
+
+              <!-- Password Input Group -->
+              <div class="relative">
+                <input type="password" id="signup-password" required placeholder=" " 
+                  class="peer w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none text-sm transition-all focus:border-pakistan-light focus:bg-white focus:ring-2 focus:ring-pakistan/20"
+                  aria-required="true" aria-describedby="signup-password-error">
+                <label for="signup-password" 
+                  class="absolute left-4 top-2.5 text-sm text-gray-400 pointer-events-none transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-pakistan-light peer-focus:bg-white peer-focus:px-1.5 -top-2.5 text-xs bg-white px-1.5 font-medium">
+                  Password
+                </label>
+                <button type="button" class="absolute right-3 top-3 text-gray-400 hover:text-pakistan-light transition-colors text-xs font-semibold focus:outline-none focus:text-pakistan-light" id="toggle-signup-pass">SHOW</button>
+                <span id="signup-password-error" class="text-xs text-red-600 hidden mt-0.5" role="alert">Password must be at least 8 characters.</span>
+              </div>
+
+              <!-- Confirm Password Input Group -->
+              <div class="relative">
+                <input type="password" id="signup-confirm-password" required placeholder=" " 
+                  class="peer w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg outline-none text-sm transition-all focus:border-pakistan-light focus:bg-white focus:ring-2 focus:ring-pakistan/20"
+                  aria-required="true" aria-describedby="signup-confirm-password-error">
+                <label for="signup-confirm-password" 
+                  class="absolute left-4 top-2.5 text-sm text-gray-400 pointer-events-none transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-pakistan-light peer-focus:bg-white peer-focus:px-1.5 -top-2.5 text-xs bg-white px-1.5 font-medium">
+                  Confirm Password
+                </label>
+                <button type="button" class="absolute right-3 top-3 text-gray-400 hover:text-pakistan-light transition-colors text-xs font-semibold focus:outline-none focus:text-pakistan-light" id="toggle-signup-confirm-pass">SHOW</button>
+                <span id="signup-confirm-password-error" class="text-xs text-red-600 hidden mt-0.5" role="alert">Passwords do not match.</span>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" 
+                class="w-full bg-gradient-to-r from-pakistan to-pakistan-light hover:from-pakistan-light hover:to-pakistan text-white font-medium py-3 rounded-lg transition-all shadow-md hover:shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-pakistan focus:ring-offset-2 flex items-center justify-center space-x-2">
+                <span>Create Account</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                </svg>
+              </button>
+            </form>
+
+            <footer class="text-center text-xs font-medium border-t border-gray-100 pt-4">
+              <span class="text-gray-500">Already have an account?</span>
+              <button type="button" class="text-pakistan-light hover:text-pakistan hover:underline font-bold transition-colors ml-1 focus:outline-none focus:underline" id="switch-to-login">
+                Log In
+              </button>
+            </footer>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Premium Floating Badge/Theme Controller -->
+  <div class="fixed bottom-4 right-4 z-50 text-[10px] uppercase font-bold tracking-widest text-white bg-pakistan-light/40 border border-pakistan-light/60 backdrop-blur-md rounded-full px-4 py-2 flex items-center space-x-2 select-none">
+    <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold-metallic"></span>
+    <span>Pakistan Independence Theme</span>
+  </div>
+
+  <!-- Client-side script -->
+  <script src="script.js"></script>
+</body>
+</html>
